@@ -37,3 +37,18 @@
 @media (max-width: 47.99rem) {
   .grid { grid-template-columns: 1fr; }
 }
+
+.homeHero { overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; background: #e8efdf; border-radius: 1.5rem; }
+.heroCopy { padding: clamp(1.75rem, 4vw, 4rem); align-self: center; }
+.heroCopy h1 { font-family: Georgia, serif; font-weight: 500; line-height: 1.02; letter-spacing: -.035em; max-width: 13ch; }
+.heroCopy p { max-width: 38ch; margin-bottom: 1.75rem; }
+.heroPhoto { width: 100%; height: 100%; min-height: 23rem; object-fit: cover; }
+.homeTips { margin-block: clamp(2rem, 5vw, 4rem); }
+.homeTips header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+.homeTips h2, .homeTips h3 { margin: 0; }
+.tipGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.tipGrid img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .75rem; display: block; margin-bottom: .75rem; }
+@media (max-width: 44rem) {
+  .homeHero, .tipGrid { grid-template-columns: 1fr; }
+  .heroPhoto { min-height: 0; height: 12rem; }
+}
