@@ -17,9 +17,11 @@
 .main button, .button { padding: .6rem 1rem; border-radius: .5rem; color: var(--white); background: var(--accent); text-decoration: none; }
 .main button:hover, .button:hover { color: var(--white); background: var(--accent-hover); }
 .main button:active, .button:active { transform: translateY(1px); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .card, .panel, .form, .filters { border: 1px solid var(--line); border-radius: .8rem; background: var(--white); }
-.card { overflow: hidden; }
+.card { display: flex; flex-direction: column; overflow: hidden; }
+.cardBody { display: flex; flex: 1; flex-direction: column; }
+.cardBody .actions { margin-top: auto; align-items: flex-end; justify-content: space-between; }
 .cardBody, .panel, .form, .filters { padding: 1rem; }
 .cardBody p { margin-block: .45rem .8rem; }
 .cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8f2e7; }
@@ -31,3 +33,7 @@
 .basket li { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .75rem; padding-block: .75rem; border-bottom: 1px solid var(--line); }
 .basket li span { flex: 1 1 13rem; }
 .notice { padding: .75rem; background: #fff0cd; }
+
+@media (max-width: 47.99rem) {
+  .grid { grid-template-columns: 1fr; }
+}
