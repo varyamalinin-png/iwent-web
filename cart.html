@@ -50,6 +50,10 @@
       <header class="page-heading">
         <h1 class="page-heading__title"><img class="page-heading__icon" src="img/icon-cart.png" alt="" width="40" height="40">Your Garden Basket</h1>
       </header>
+      <section id="basket-lines" class="basket-lines" aria-label="Basket contents" hidden>
+        <ul></ul>
+        <output aria-live="polite"></output>
+      </section>
       <section class="empty-state" aria-labelledby="empty-title">
         <img class="empty-state__icon" src="img/icon-cart.png" alt="" width="44" height="44">
         <h2 class="empty-state__title" id="empty-title">Your basket is empty</h2>
@@ -108,5 +112,6 @@
   </div>
 </footer>
 
+<script type="module" src="js/main.mjs"></script>
 </body>
 </html>

@@ -53,98 +53,8 @@
           <a class="button button--gradient" href="add-plant.html">Add New Plant</a>
         </div>
       </header>
-      <ul class="plant-grid">
-      <li>
-        <article class="plant-card">
-          <div class="plant-card__media">
-            <img class="plant-card__image" src="img/plant-tomato.jpg" alt="Куст черри-томатов" width="700" height="480" loading="lazy">
-            <p class="plant-card__caption">
-              <span><strong class="plant-card__name">Tomato Tom</strong>Cherry Tomato</span>
-              <span>Day 32</span>
-            </p>
-          </div>
-          <div class="plant-card__body">
-            <div class="plant-card__status">
-              <p class="plant-card__state"><img src="img/feature-tracker.png" alt="" width="16" height="16">Growing</p>
-              <span class="tag tag--alert tag--small">Water Now</span>
-            </div>
-            <div class="plant-card__progress-head"><span>Growth Progress</span><span>55%</span></div>
-            <div class="progress" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс роста">
-              <span class="progress__bar" style="--value: 55%"></span>
-            </div>
-            <dl class="plant-card__dates">
-              <div><dt class="visually-hidden">Planted</dt><dd>Planted: <time datetime="2025-03-15">Mar 15</time></dd></div>
-              <div><dt class="visually-hidden">Last watered</dt><dd>Last Watered: <time datetime="2025-04-02">Apr 2</time></dd></div>
-            </dl>
-            <p class="plant-card__note">"Growing well. Added support stakes last week."</p>
-            <div class="plant-card__actions">
-              <button class="button button--water" type="button">Water</button>
-              <button class="button button--outline" type="button">Update</button>
-            </div>
-          </div>
-        </article>
-      </li>
-      <li>
-        <article class="plant-card">
-          <div class="plant-card__media">
-            <img class="plant-card__image" src="img/plant-tomato.jpg" alt="Куст черри-томатов" width="700" height="480" loading="lazy">
-            <p class="plant-card__caption">
-              <span><strong class="plant-card__name">Tomato Tom</strong>Cherry Tomato</span>
-              <span>Day 32</span>
-            </p>
-          </div>
-          <div class="plant-card__body">
-            <div class="plant-card__status">
-              <p class="plant-card__state"><img src="img/feature-tracker.png" alt="" width="16" height="16">Growing</p>
-              <span class="tag tag--alert tag--small">Water Now</span>
-            </div>
-            <div class="plant-card__progress-head"><span>Growth Progress</span><span>55%</span></div>
-            <div class="progress" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс роста">
-              <span class="progress__bar" style="--value: 55%"></span>
-            </div>
-            <dl class="plant-card__dates">
-              <div><dt class="visually-hidden">Planted</dt><dd>Planted: <time datetime="2025-03-15">Mar 15</time></dd></div>
-              <div><dt class="visually-hidden">Last watered</dt><dd>Last Watered: <time datetime="2025-04-02">Apr 2</time></dd></div>
-            </dl>
-            <p class="plant-card__note">"Growing well. Added support stakes last week."</p>
-            <div class="plant-card__actions">
-              <button class="button button--water" type="button">Water</button>
-              <button class="button button--outline" type="button">Update</button>
-            </div>
-          </div>
-        </article>
-      </li>
-      <li>
-        <article class="plant-card">
-          <div class="plant-card__media">
-            <img class="plant-card__image" src="img/plant-tomato.jpg" alt="Куст черри-томатов" width="700" height="480" loading="lazy">
-            <p class="plant-card__caption">
-              <span><strong class="plant-card__name">Tomato Tom</strong>Cherry Tomato</span>
-              <span>Day 32</span>
-            </p>
-          </div>
-          <div class="plant-card__body">
-            <div class="plant-card__status">
-              <p class="plant-card__state"><img src="img/feature-tracker.png" alt="" width="16" height="16">Growing</p>
-              <span class="tag tag--alert tag--small">Water Now</span>
-            </div>
-            <div class="plant-card__progress-head"><span>Growth Progress</span><span>55%</span></div>
-            <div class="progress" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс роста">
-              <span class="progress__bar" style="--value: 55%"></span>
-            </div>
-            <dl class="plant-card__dates">
-              <div><dt class="visually-hidden">Planted</dt><dd>Planted: <time datetime="2025-03-15">Mar 15</time></dd></div>
-              <div><dt class="visually-hidden">Last watered</dt><dd>Last Watered: <time datetime="2025-04-02">Apr 2</time></dd></div>
-            </dl>
-            <p class="plant-card__note">"Growing well. Added support stakes last week."</p>
-            <div class="plant-card__actions">
-              <button class="button button--water" type="button">Water</button>
-              <button class="button button--outline" type="button">Update</button>
-            </div>
-          </div>
-        </article>
-      </li>
-      </ul>
+      <p id="tracker-status" role="status"></p>
+      <ul class="plant-grid"></ul>
     </div>
   </div>
 </main>
@@ -197,5 +107,6 @@
   </div>
 </footer>
 
+<script type="module" src="js/main.mjs"></script>
 </body>
 </html>

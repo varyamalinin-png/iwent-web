@@ -17,23 +17,24 @@
       <header class="dialog__head">
         <h1 class="dialog__title" id="add-plant-title"><img src="img/feature-tracker.png" alt="" width="32" height="32">Add New Plant</h1>
       </header>
-      <form class="form" action="#">
+      <form id="plant-form" class="form" action="#">
         <div class="form__field">
           <label class="form__label" for="plant-name">Plant Name</label>
-          <input class="form__input" id="plant-name" type="text" placeholder="Tomato Tom">
+          <input class="form__input" id="plant-name" name="name" required maxlength="80" type="text" placeholder="Tomato Tom">
         </div>
         <div class="form__field">
           <label class="form__label" for="plant-species">Species</label>
-          <input class="form__input" id="plant-species" type="text" placeholder="Cherry Tomato">
+          <input class="form__input" id="plant-species" name="species" required maxlength="80" type="text" placeholder="Cherry Tomato">
         </div>
         <div class="form__field">
           <label class="form__label" for="plant-image">Image URL (optional)</label>
-          <input class="form__input" id="plant-image" type="url" placeholder="image.jpg">
+          <input class="form__input" id="plant-image" name="image" maxlength="300" type="url" placeholder="image.jpg">
         </div>
         <div class="form__field">
           <label class="form__label" for="plant-notes">Notes (optional)</label>
-          <input class="form__input" id="plant-notes" type="text" placeholder="Any care instructions">
+          <input class="form__input" id="plant-notes" name="notes" maxlength="300" type="text" placeholder="Any care instructions">
         </div>
+        <p id="plant-status" role="status"></p>
         <div class="form__actions">
           <a class="button button--outline-dark" href="plant-tracker.html">Cancel</a>
           <button class="button button--gradient" type="submit">Add New Plant</button>
@@ -43,5 +44,6 @@
   </div>
 </main>
 
+<script type="module" src="js/main.mjs"></script>
 </body>
 </html>
