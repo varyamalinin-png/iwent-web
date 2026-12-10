@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: greennest-iwent-web
+    runtime: node
+    plan: free
+    branch: hw-6-deploy
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"

@@ -1,6 +1,5 @@
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+import { fileURLToPath } from 'node:url';
 
 export default {
-  basePath,
-  ...(process.env.GITHUB_PAGES === 'true' ? { output: 'export', trailingSlash: true } : {}),
+  outputFileTracingRoot: fileURLToPath(new URL('.', import.meta.url)),
 };
