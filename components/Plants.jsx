@@ -1,20 +1,57 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { imageUrl } from '../js/data.mjs';
-import { asset, Layout, useGarden } from './Layout';
+import { createPlant, listPlants, waterPlant } from '../js/plants-api.mjs';
+import { asset, Layout } from './Layout';
 import styles from '../styles/Garden.module.css';
 
 export function Tracker() {
-  const { garden, update } = useGarden();
-  const [message, setMessage] = useState('');
+  const [plants, setPlants] = useState([]);
+  const [message, setMessage] = useState('Loading plants…');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState('');
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    listPlants(controller.signal).then(result => {
+      setPlants(result.plants);
+      setMessage(result.plants.length ? '' : 'Your tracker is empty.');
+    }).catch(problem => {
+      if (problem.name !== 'AbortError') {
+        setError(problem.message);
+        setMessage('');
+      }
+    });
+    return () => controller.abort();
+  }, [reload]);
+
+  async function water(plant) {
+    setBusy(plant.id);
+    setError('');
+    try {
+      const result = await waterPlant(plant.id);
+      setPlants(previous => previous.map(item => item.id === plant.id ? result.plant : item));
+      setMessage(`Watering logged for ${plant.name}.`);
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setBusy('');
+    }
+  }
+
   return (
     <Layout title="Plant Tracker">
       <div className={styles.heading}><h1>Plant Tracker</h1><Link className={styles.button} href="/add-plant">Add new plant</Link></div>
       <p role="status">{message}</p>
-      {garden.plants.length === 0 && <p>Your tracker is empty. Add your first plant to start logging care.</p>}
+      {error && <div role="alert"><p>{error}</p><button type="button" onClick={() => {
+        setError('');
+        setMessage('Loading plants…');
+        setReload(value => value + 1);
+      }}>Reload plants</button></div>}
       <div className={styles.grid}>
-        {garden.plants.map(plant => (
+        {plants.map(plant => (
           <article className={styles.card} key={plant.id}>
             <img className={styles.cover} src={plant.image?.startsWith('img/') ? asset(plant.image.slice(4)) : plant.image || asset('feature-tracker.png')} alt="" />
             <div className={styles.cardBody}>
@@ -22,11 +59,7 @@ export function Tracker() {
               <p>{plant.species}</p>
               {plant.notes && <p>{plant.notes}</p>}
               <p>{plant.watered ? `Last watered: ${new Date(plant.watered).toLocaleDateString('en-US')}` : 'Watering has not been logged.'}</p>
-              <button type="button" onClick={() => {
-                const watered = new Date().toISOString();
-                update('plants', plants => plants.map(item => item.id === plant.id ? { ...item, watered } : item));
-                setMessage(`Watering logged for ${plant.name}.`);
-              }}>Log watering</button>
+              <button type="button" disabled={Boolean(busy)} onClick={() => water(plant)}>{busy === plant.id ? 'Saving…' : 'Log watering'}</button>
             </div>
           </article>
         ))}
@@ -37,10 +70,10 @@ export function Tracker() {
 
 export function AddPlant() {
   const router = useRouter();
-  const { update } = useGarden();
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
     const name = data.name.trim();
@@ -50,9 +83,16 @@ export function AddPlant() {
       setError('Enter a plant name and species, and use an HTTP or HTTPS image URL.');
       return;
     }
-    const plant = { id: crypto.randomUUID(), name, species, image, notes: data.notes.trim(), watered: null };
-    update('plants', plants => [...plants, plant]);
-    router.push('/tracker');
+    setBusy(true);
+    setError('');
+    try {
+      await createPlant({ name, species, image, notes: data.notes.trim() });
+      await router.push('/tracker');
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -64,7 +104,7 @@ export function AddPlant() {
         <label>Image URL (optional)<input name="image" type="url" maxLength={300} /></label>
         <label>Notes (optional)<textarea name="notes" maxLength={300} rows={4} /></label>
         {error && <p role="alert">{error}</p>}
-        <div className={styles.actions}><button type="submit">Add plant</button><Link href="/tracker">Cancel</Link></div>
+        <div className={styles.actions}><button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Add plant'}</button><Link href="/tracker">Cancel</Link></div>
       </form>
     </Layout>
   );
