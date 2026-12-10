@@ -94,9 +94,10 @@ export function initPlantForm(form) {
       status.textContent = 'Enter a plant name and species, and use an HTTP or HTTPS image URL.';
       return;
     }
-    update('plants', [...state.plants, {
+    const saved = update('plants', [...state.plants, {
       id: crypto.randomUUID(), name, species, image: imageUrl(image), notes: values.get('notes').trim(), watered: null,
     }]);
-    location.assign('plant-tracker.html');
+    if (saved) location.assign('plant-tracker.html');
+    else status.textContent = 'Browser storage is unavailable. Enable storage before leaving this form.';
   });
 }
