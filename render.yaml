@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: greennest-iwent-web
+    name: greennest-garden-web
     runtime: node
     plan: free
     branch: hw-6-deploy
