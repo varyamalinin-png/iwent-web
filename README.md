@@ -16,7 +16,7 @@ GreenNest — учебный веб-проект Варвары Малинино
 | 4 | [React](../../tree/hw-4-react) | Шесть связанных экранов, компоненты и CSS Modules. |
 | 5 | [Backend](../../tree/hw-5-backend) | Серверный журнал растений с операциями GET, POST и PATCH. |
 | 6 | [Деплой](../../tree/hw-6-deploy) | [Рабочая версия с API на Render](https://greennest-garden-web.onrender.com/). |
-| 7 | [Доступность](../../blob/hw-7-a11y/docs/a11y-audit.md) | Отчёт о проблеме клавиатурного фокуса на опубликованной странице. |
+| 7 | [Доступность](../../blob/hw-7-a11y/docs/a11y-audit.md) | Отчёт о доступности меню About на сайте Project Gutenberg. |
 
 Инструкции по запуску и проверке находятся в README соответствующей ветки.
 
